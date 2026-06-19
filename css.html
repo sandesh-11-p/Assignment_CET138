@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Styling </title>
+  <meta name="description"
+    content="Experiment with CSS Layout Engines, including interactive CSS Grid and CSS Flexbox visual boards, alongside state animation timing tests.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar-premium" id="mainNav">
+    <a class="nav-brand" href="index.html">
+      <div class="brand-dot"><i class="fas fa-code" style="color:white;font-size:14px;"></i></div>
+      <span>Portfolio</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fullstack.html">Full Stack</a></li>
+      <li><a href="html.html">HTML</a></li>
+      <li><a class="active" href="css.html">CSS</a></li>
+      <li><a href="javascript.html">JavaScript</a></li>
+      <li><a href="bootstrap.html" class="nav-cta">Bootstrap</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container-premium">
+      <div class="tech-badge css-badge reveal">
+        <div class="badge-icon"><i class="fab fa-css3-alt"></i></div>
+        <span>CSS Styling & Layouts</span>
+      </div>
+      <h1 class="reveal reveal-delay-1">CSS Layouts<br><span class="accent">Styling & Motion</span></h1>
+      <p class="reveal reveal-delay-2">
+        CSS handles the visuals, layout positioning, and user motion feedback. Modern layout engines like CSS Grid
+        (two-dimensional alignments) and Flexbox (one-dimensional distributions) allow engineers to build sophisticated
+        responsive web pages without relying on absolute positioning.
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="container-premium" style="max-width: 960px;">
+
+      <!-- CSS Grid Demo -->
+      <div class="demo-block reveal">
+        <div class="demo-block-header">
+          <div class="header-icon" style="color:var(--accent-cyan);"><i class="fas fa-th-large"></i></div>
+          <h2>Interactive Grid Layout Builder</h2>
+        </div>
+        <div class="demo-block-body">
+          <p class="demo-block-desc">Change the grid architecture presets and adjust the gutters to see the cells
+            reposition themselves instantly.</p>
+
+          <div class="builder-controls">
+            <div class="control-group">
+              <label for="gridPresetSelect">Layout Structure Preset</label>
+              <select id="gridPresetSelect" class="control-select">
+                <option value="holygrail">Holy Grail (Header, Sidebar, Main, Rightbar, Footer)</option>
+                <option value="nosidebars">No Sidebars (Header, Main, Footer)</option>
+                <option value="twocolumn">Two Column Split (No Header/Footer)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="gridGapRange">Grid Gap: <span id="gridGapVal">10px</span></label>
+              <input type="range" id="gridGapRange" class="control-range" min="0" max="30" value="10"
+                aria-label="Grid Gap Range">
+            </div>
+          </div>
+
+          <div class="grid-demo-container">
+            <div class="css-grid-container" id="gridDemoBox"
+              style="display: grid; grid-template-columns: 1fr 2fr 1fr; grid-template-areas: 'header header header' 
+              'sidebar main right' 'footer footer footer'; gap: 10px; min-height: 250px;">
+              <div class="css-grid-item css-grid-header" id="gridItemHeader" style="grid-area: header;">Header</div>
+              <div class="css-grid-item css-grid-sidebar" id="gridItemSidebar" style="grid-area: sidebar;">Sidebar</div>
+              <div class="css-grid-item css-grid-main" id="gridItemMain" style="grid-area: main;">Main Content</div>
+              <div class="css-grid-item" id="gridItemRight" style="grid-area: right; background: var(--grad-orange);">
+                Right Column</div>
+              <div class="css-grid-item css-grid-footer" id="gridItemFooter" style="grid-area: footer;">Footer</div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-block-footer">
+          <p style="font-weight:700; margin-bottom:12px; font-size:0.9rem;">Generated Real-time CSS Grid Code:</p>
+          <pre><code class="language-css" id="gridGeneratedCode">.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-areas: 
+    "header header header"
+    "sidebar main right"
+    "footer footer footer";
+  gap: 10px;
+}</code></pre>
+        </div>
+      </div>
+
+      <!-- CSS Flexbox Demo -->
+      <div class="demo-block reveal">
+        <div class="demo-block-header">
+          <div class="header-icon" style="color:var(--accent-cyan);"><i class="fas fa-arrows-alt-h"></i></div>
+          <h2>Interactive Flexbox Alignment Tool</h2>
+        </div>
+        <div class="demo-block-body">
+          <p class="demo-block-desc">Configure the parent flex parameters to change axis flows, alignments, and item
+            distribution patterns.</p>
+
+          <div class="builder-controls">
+            <div class="control-group">
+              <label for="flexDirectionSelect">Flex Direction</label>
+              <select id="flexDirectionSelect" class="control-select">
+                <option value="row">row</option>
+                <option value="row-reverse">row-reverse</option>
+                <option value="column">column</option>
+                <option value="column-reverse">column-reverse</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="flexJustifySelect">Justify Content</label>
+              <select id="flexJustifySelect" class="control-select">
+                <option value="flex-start">flex-start</option>
+                <option value="flex-end">flex-end</option>
+                <option value="center">center</option>
+                <option value="space-between">space-between</option>
+                <option value="space-around" selected>space-around</option>
+                <option value="space-evenly">space-evenly</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="flexAlignSelect">Align Items</label>
+              <select id="flexAlignSelect" class="control-select">
+                <option value="stretch">stretch</option>
+                <option value="flex-start">flex-start</option>
+                <option value="center" selected>center</option>
+                <option value="flex-end">flex-end</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-demo-container">
+            <div class="css-flex-container" id="flexDemoBox"
+              style="display: flex; flex-direction: row; justify-content: space-around; align-items: center; gap: 10px;">
+              <div class="css-flex-item">Item 1</div>
+              <div class="css-flex-item">Item 2</div>
+              <div class="css-flex-item">Item 3</div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-block-footer">
+          <p style="font-weight:700; margin-bottom:12px; font-size:0.9rem;">Generated Real-time CSS Flexbox Code:</p>
+          <pre><code class="language-css" id="flexGeneratedCode">.flex-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  gap: 10px;
+}</code></pre>
+        </div>
+      </div>
+
+      <!-- Transitions & Animations Demo -->
+      <div class="demo-block reveal">
+        <div class="demo-block-header">
+          <div class="header-icon" style="color:var(--accent-cyan);"><i class="fas fa-magic"></i></div>
+          <h2>Transitions &amp; Keyframe Motion Demo</h2>
+        </div>
+        <div class="demo-block-body">
+          <p class="demo-block-desc">Hover over the transition card to trigger smooth scaling, or toggle the keyframe
+            loops to test CSS keyframe animation functions.</p>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="grid-demo-container text-center" style="height: 100%;">
+                <h5 style="font-weight:700; margin-bottom:8px;">CSS State Transitions</h5>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">Hover or tap the box below
+                </p>
+                <div style="display:flex; justify-content:center; padding:24px 0;">
+                  <div class="transition-demo-box">Hover Me!</div>
+                </div>
+                <pre style="margin-top:20px; text-align:left;"><code class="language-css">.transition-box {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.transition-box:hover {
+  transform: scale(1.15) rotate(10deg);
+  box-shadow: 0 10px 30px rgba(99,102,241,0.5);
+}</code></pre>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="grid-demo-container text-center" style="height: 100%;">
+                <h5 style="font-weight:700; margin-bottom:8px;">CSS Keyframe Loopers</h5>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">Select preset keyframe
+                  animation loop</p>
+                <div style="display:flex; justify-content:center; padding:15px 0;">
+                  <div class="animation-demo-ball anim-pulse" id="animDemoBall">Ball</div>
+                </div>
+                <div class="builder-controls"
+                  style="padding: 10px 15px; margin-bottom: 12px; gap: 8px; justify-content: center;">
+                  <div class="control-group">
+                    <label for="animationPresetSelect">Keyframe Preset</label>
+                    <select id="animationPresetSelect" class="control-select">
+                      <option value="anim-pulse">Pulse Glow</option>
+                      <option value="anim-bounce">Bounce (Y-Axis)</option>
+                      <option value="anim-float">Float Rotation</option>
+                      <option value="anim-spin">Linear Spin (360°)</option>
+                    </select>
+                  </div>
+                </div>
+                <pre style="text-align:left; min-height: 120px;"><code class="language-css" id="animationGeneratedCode">/* Pulse Code */
+@keyframes pulse {
+  0% { transform: scale(0.92); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(0.92); }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer-premium">
+    <div class="container-premium">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="brand-name"><span class="dot"></span> Portfolio</div>
+          <p>A high-end developer portfolio exhibiting modern frontend styling methodologies, interactive DOM widgets,
+            and server integration architectures.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Core Competencies</h5>
+          <a href="html.html">HTML Structuring</a>
+          <a href="css.html">CSS Animations</a>
+          <a href="javascript.html">JS Interactivity</a>
+          <a href="bootstrap.html">Bootstrap Layouts</a>
+        </div>
+        <div class="footer-col">
+          <h5>Integrations</h5>
+          <a href="fullstack.html">Request Lifecycle</a>
+          <a href="fullstack.html">API Mockups</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Sandesh Pandey. All Rights Reserved.</p>
+        <div class="footer-social">
+          <a href="mailto:pandeysandesh235@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          <a href="https://www.facebook.com/share/1Lyw7S82Bd/?mibextid=wwXIfr" target="_blank" rel="noopener"
+            aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/sandesh_pandey_1?igsh=cnRsbXRhZzR5Ym05&utm_source=qr" target="_blank"
+            rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/in/sandesh-pandey-aa4b37301" target="_blank" rel="noopener"
+            aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/sandesh-11-p" target="_blank" rel="noopener" aria-label="GitHub"><i
+              class="fab fa-github"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effect
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 30));
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+
+    // Reveal scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    reveals.forEach(r => observer.observe(r));
+
+    // --- Interactive CSS Grid Customizer Logic ---
+    const gridPreset = document.getElementById('gridPresetSelect');
+    const gridGap = document.getElementById('gridGapRange');
+    const gridGapVal = document.getElementById('gridGapVal');
+    const gridBox = document.getElementById('gridDemoBox');
+    const gridCode = document.getElementById('gridGeneratedCode');
+
+    const sidebarNode = document.getElementById('gridItemSidebar');
+    const rightNode = document.getElementById('gridItemRight');
+    const headerNode = document.getElementById('gridItemHeader');
+    const footerNode = document.getElementById('gridItemFooter');
+
+    function updateGrid() {
+      const preset = gridPreset.value;
+      const gap = gridGap.value;
+      gridGapVal.textContent = gap + 'px';
+
+      let columns = '';
+      let areas = '';
+
+      // Reset node visibility
+      sidebarNode.style.display = 'flex';
+      rightNode.style.display = 'flex';
+      headerNode.style.display = 'flex';
+      footerNode.style.display = 'flex';
+
+      if (preset === 'holygrail') {
+        columns = '1fr 2fr 1fr';
+        areas = '"header header header" "sidebar main right" "footer footer footer"';
+      } else if (preset === 'nosidebars') {
+        columns = '1fr';
+        areas = '"header" "main" "footer"';
+        sidebarNode.style.display = 'none';
+        rightNode.style.display = 'none';
+      } else if (preset === 'twocolumn') {
+        columns = '1fr 1fr';
+        areas = '"sidebar main"';
+        headerNode.style.display = 'none';
+        rightNode.style.display = 'none';
+        footerNode.style.display = 'none';
+      }
+
+      // Update grid styles
+      gridBox.style.gridTemplateColumns = columns;
+      gridBox.style.gridTemplateAreas = areas;
+      gridBox.style.gap = gap + 'px';
+
+      // Update CSS code text
+      gridCode.textContent = `.grid-container {
+  display: grid;
+  grid-template-columns: ${columns};
+  grid-template-areas: 
+    ${areas.split(' ').join('\n    ')};
+  gap: ${gap}px;
+}`;
+    }
+
+    gridPreset.addEventListener('change', updateGrid);
+    gridGap.addEventListener('input', updateGrid);
+
+
+    // --- Interactive CSS Flexbox Customizer Logic ---
+    const flexDirection = document.getElementById('flexDirectionSelect');
+    const flexJustify = document.getElementById('flexJustifySelect');
+    const flexAlign = document.getElementById('flexAlignSelect');
+    const flexBox = document.getElementById('flexDemoBox');
+    const flexCode = document.getElementById('flexGeneratedCode');
+
+    function updateFlex() {
+      const dir = flexDirection.value;
+      const just = flexJustify.value;
+      const align = flexAlign.value;
+
+      flexBox.style.flexDirection = dir;
+      flexBox.style.justifyContent = just;
+      flexBox.style.alignItems = align;
+
+      flexCode.textContent = `.flex-container {
+  display: flex;
+  flex-direction: ${dir};
+  justify-content: ${just};
+  align-items: ${align};
+  gap: 10px;
+}`;
+    }
+
+    flexDirection.addEventListener('change', updateFlex);
+    flexJustify.addEventListener('change', updateFlex);
+    flexAlign.addEventListener('change', updateFlex);
+
+
+    // --- Interactive Keyframe Preset Customizer Logic ---
+    const animPreset = document.getElementById('animationPresetSelect');
+    const ball = document.getElementById('animDemoBall');
+    const animCode = document.getElementById('animationGeneratedCode');
+
+    const keyframeTexts = {
+      'anim-pulse': `/* Pulse Glow Keyframes */
+.anim-pulse {
+  animation: pulse 2s infinite ease-in-out;
+}
+@keyframes pulse {
+  0% { transform: scale(0.92); box-shadow: 0 0 10px rgba(6,182,212,0.2); }
+  50% { transform: scale(1.05); box-shadow: 0 0 25px rgba(6,182,212,0.5); }
+  100% { transform: scale(0.92); box-shadow: 0 0 10px rgba(6,182,212,0.2); }
+}`,
+      'anim-bounce': `/* Bounce Keyframes */
+.anim-bounce {
+  animation: bounce 1.8s infinite ease-in-out;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-24px); }
+}`,
+      'anim-float': `/* Float Keyframes */
+.anim-float {
+  animation: float 2.5s infinite ease-in-out;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}`,
+      'anim-spin': `/* Linear 360° Spin */
+.anim-spin {
+  animation: spin 3s infinite linear;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}`
+    };
+
+    animPreset.addEventListener('change', () => {
+      const selected = animPreset.value;
+
+      // Reset animation classes
+      ball.classList.remove('anim-pulse', 'anim-bounce', 'anim-float', 'anim-spin');
+
+      // Add selected
+      ball.classList.add(selected);
+
+      // Update code pre text
+      animCode.textContent = keyframeTexts[selected];
+    });
+
+  </script>
+</body>
+
+</html>

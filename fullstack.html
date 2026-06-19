@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fullstack Architecture </title>
+  <meta name="description" content="Learn about Full Stack architectures (Client, Server, Database) and interact with a live SVG request flow visualizer.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar-premium" id="mainNav">
+    <a class="nav-brand" href="index.html">
+      <div class="brand-dot"><i class="fas fa-code" style="color:white;font-size:14px;"></i></div>
+      <span>Portfolio</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a class="active" href="fullstack.html">Full Stack</a></li>
+      <li><a href="html.html">HTML</a></li>
+      <li><a href="css.html">CSS</a></li>
+      <li><a href="javascript.html">JavaScript</a></li>
+      <li><a href="bootstrap.html" class="nav-cta">Bootstrap</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container-premium">
+      <div class="tech-badge fs-badge reveal">
+        <div class="badge-icon"><i class="fas fa-layer-group"></i></div>
+        <span>Full-Stack  Overview</span>
+      </div>
+      <h1 class="reveal reveal-delay-1">Fullstack<br><span class="accent">Client &amp; Server Ecosystem</span></h1>
+      <p class="reveal reveal-delay-2">
+        Full stack development bridges client-facing user interfaces with back-end servers and databases. It coordinates structured request-response pathways, handles business validation routines, query storage repositories, and replies back with JSON payloads.
+      </p>
+    </div>
+  </section>
+
+  <!-- STACK VISUALIZER -->
+  <section class="fs-stack-section">
+    <div class="container-premium" style="max-width: 960px;">
+
+      <!-- Fullstack Example Card -->
+      <div class="demo-block reveal">
+        <div class="demo-block-header">
+          <div class="header-icon" style="color:var(--accent-indigo);"><i class="fas fa-layer-group"></i></div>
+          <h2>Fullstack Example</h2>
+        </div>
+        <div class="demo-block-body">
+          <p class="demo-block-desc">
+            A complete user-login request travels through all three layers of the stack — the browser sends a fetch, the server validates credentials, and the database confirms the account.
+          </p>
+
+          <!-- Step 1: Client -->
+          <div class="fs-example-step reveal">
+            <div class="fs-example-step-header">
+              <span class="fs-example-badge" style="background:rgba(99,102,241,0.18); color:#818cf8;"><i class="fas fa-desktop"></i> Step 1 — Client (Browser)</span>
+            </div>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin:0.5rem 0 0.8rem;">The browser sends a <code>POST</code> request with the user's credentials as a JSON body.</p>
+            <pre class="fs-example-code"><code><span class="code-comment">// frontend/login.js</span>
+<span class="code-kw">const</span> res = <span class="code-kw">await</span> fetch(<span class="code-str">'/api/auth/login'</span>, {
+  method: <span class="code-str">'POST'</span>,
+  headers: { <span class="code-str">'Content-Type'</span>: <span class="code-str">'application/json'</span> },
+  body: JSON.stringify({
+    email:    <span class="code-str">'sandesh@example.com'</span>,
+    password: <span class="code-str">'mySecret123'</span>
+  })
+});
+<span class="code-kw">const</span> data = <span class="code-kw">await</span> res.json();
+console.log(data); <span class="code-comment">// { token: "eyJhb..." }</span></code></pre>
+          </div>
+
+          <!-- Step 2: Server -->
+          <div class="fs-example-step reveal">
+            <div class="fs-example-step-header">
+              <span class="fs-example-badge" style="background:rgba(16,185,129,0.15); color:#6ee7b7;"><i class="fas fa-server"></i> Step 2 — Server (Node / Express)</span>
+            </div>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin:0.5rem 0 0.8rem;">Express receives the request, hashes the password, queries the database, then returns a signed JWT token.</p>
+            <pre class="fs-example-code"><code><span class="code-comment">// server/routes/auth.js</span>
+app.post(<span class="code-str">'/api/auth/login'</span>, <span class="code-kw">async</span> (req, res) =&gt; {
+  <span class="code-kw">const</span> { email, password } = req.body;
+  <span class="code-kw">const</span> user = <span class="code-kw">await</span> db.query(
+    <span class="code-str">'SELECT * FROM users WHERE email = ?'</span>, [email]
+  );
+  <span class="code-kw">if</span> (!user || !bcrypt.compare(password, user.hash))
+    <span class="code-kw">return</span> res.status(<span class="code-num">401</span>).json({ error: <span class="code-str">'Invalid credentials'</span> });
+
+  <span class="code-kw">const</span> token = jwt.sign({ id: user.id }, process.env.JWT_SECRET);
+  res.json({ token });
+});</code></pre>
+          </div>
+
+          <!-- Step 3: Database -->
+          <div class="fs-example-step reveal">
+            <div class="fs-example-step-header">
+              <span class="fs-example-badge" style="background:rgba(251,191,36,0.15); color:#fbbf24;"><i class="fas fa-database"></i> Step 3 — Database (MySQL)</span>
+            </div>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin:0.5rem 0 0.8rem;">The database looks up the user row and returns the hashed password for comparison.</p>
+            <pre class="fs-example-code"><code><span class="code-comment">-- Executed by the server query above</span>
+<span class="code-kw">SELECT</span> id, name, email, password_hash
+<span class="code-kw">FROM</span>   users
+<span class="code-kw">WHERE</span>  email = <span class="code-str">'sandesh@example.com'</span>
+<span class="code-kw">LIMIT</span>  1;
+
+<span class="code-comment">-- Result row returned to server:</span>
+<span class="code-comment">-- id=7, name="Sandesh", password_hash="$2b$10$..."</span></code></pre>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Static breakdowns -->
+      <div class="fs-stack-item reveal">
+        <div class="fs-icon-col">
+          <div class="fs-icon-wrap"><i class="fas fa-desktop"></i></div>
+        </div>
+        <div class="fs-content">
+          <h3>The Front-End (Client-Side)</h3>
+          <p>Responsible for layout elements, pixel grids, user input listening, and interactive rendering inside standard web browsers.</p>
+          <div class="fs-pill-list">
+            <span class="fs-pill"><i class="fab fa-html5"></i> HTML — Core layout semantics</span>
+            <span class="fs-pill"><i class="fab fa-css3-alt"></i> CSS — Visual positioning & animations</span>
+            <span class="fs-pill"><i class="fab fa-js-square"></i> JavaScript — State updates & event handlers</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fs-stack-item reveal">
+        <div class="fs-icon-col">
+          <div class="fs-icon-wrap"><i class="fas fa-server"></i></div>
+        </div>
+        <div class="fs-content">
+          <h3>The Back-End (Server-Side)</h3>
+          <p>Runs on backend host nodes. Parses client parameters, manages security authorization headers, runs algorithms, and writes records to database arrays.</p>
+          <div class="fs-pill-list">
+            <span class="fs-pill"><i class="fab fa-node-js"></i> Node.js — Chrome V8 server runtime</span>
+            <span class="fs-pill"><i class="fas fa-cubes"></i> Express — Lightweight REST routing</span>
+            <span class="fs-pill"><i class="fas fa-shield-alt"></i> JWT / OAuth — Authentication middleware</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fs-stack-item reveal">
+        <div class="fs-icon-col">
+          <div class="fs-icon-wrap"><i class="fas fa-database"></i></div>
+        </div>
+        <div class="fs-content">
+          <h3>The Data Layer</h3>
+          <p>Structured disk repositories designed for secure, fast query retrievals, persistent user accounts storage, and database indexes.</p>
+          <div class="fs-pill-list">
+            <span class="fs-pill"><i class="fas fa-table"></i> MySQL — Tabular relational schemas</span>
+            <span class="fs-pill"><i class="fas fa-leaf"></i> MongoDB — Unstructured JSON documents</span>
+            <span class="fs-pill"><i class="fas fa-bolt"></i> Redis — In-memory caching layers</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-premium">
+    <div class="container-premium">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="brand-name"><span class="dot"></span> Portfolio</div>
+          <p>A high-end developer portfolio exhibiting modern frontend styling methodologies, interactive DOM widgets, and server integration architectures.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Core Competencies</h5>
+          <a href="html.html">HTML Structuring</a>
+          <a href="css.html">CSS Animations</a>
+          <a href="javascript.html">JS Interactivity</a>
+          <a href="bootstrap.html">Bootstrap Layouts</a>
+        </div>
+        <div class="footer-col">
+          <h5>Integrations</h5>
+          <a href="fullstack.html">Request Lifecycle</a>
+          <a href="fullstack.html">API Mockups</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Sandesh Pandey. All Rights Reserved.</p>
+        <div class="footer-social">
+          <a href="mailto:pandeysandesh235@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          <a href="https://www.facebook.com/share/1Lyw7S82Bd/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/sandesh_pandey_1?igsh=cnRsbXRhZzR5Ym05&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/in/sandesh-pandey-aa4b37301" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/sandesh-11-p" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effect
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 30));
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+
+    // Reveal scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    reveals.forEach(r => observer.observe(r));
+
+
+
+  </script>
+</body>
+</html>

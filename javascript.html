@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Interactive Apps </title>
+  <meta name="description"
+    content="Interact with advanced client-side JavaScript applications, featuring a state-synchronized Task Manager and an entropy-based Password Strength Analyzer.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar-premium" id="mainNav">
+    <a class="nav-brand" href="index.html">
+      <div class="brand-dot"><i class="fas fa-code" style="color:white;font-size:14px;"></i></div>
+      <span>Portfolio</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fullstack.html">Full Stack</a></li>
+      <li><a href="html.html">HTML</a></li>
+      <li><a href="css.html">CSS</a></li>
+      <li><a class="active" href="javascript.html">JavaScript</a></li>
+      <li><a href="bootstrap.html" class="nav-cta">Bootstrap</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container-premium">
+      <div class="tech-badge js-badge reveal">
+        <div class="badge-icon"><i class="fab fa-js-square"></i></div>
+        <span>Interactive Programming Logic</span>
+      </div>
+      <h1 class="reveal reveal-delay-1">JavaScript<br><span class="accent">Dynamic Operations</span></h1>
+      <p class="reveal reveal-delay-2">
+        JavaScript breathes life into web layout structures. It executes custom logical routines directly inside the
+        browser, manipulating HTML nodes dynamically, handling events asynchronously, and persisting user settings
+        locally.
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="container-premium" style="max-width: 960px;">
+
+      <!-- Task Manager Deluxe Demo -->
+      <div class="demo-block reveal">
+        <div class="demo-block-header">
+          <div class="header-icon" style="color:var(--accent-yellow);"><i class="fas fa-list-check"></i></div>
+          <h2>Interactive App: Task Manager Deluxe</h2>
+        </div>
+        <div class="demo-block-body">
+          <p class="demo-block-desc">
+            An advanced implementation of client-side DOM manipulation. Add items with categories, filter statuses,
+            search lists, and witness percentage state bars update live. Tasks persist automatically via
+            <code>localStorage</code>.
+          </p>
+
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="todo-wrapper">
+                <div class="todo-header-panel">
+                  <div class="todo-filters" id="todoStatusFilters">
+                    <button class="todo-filter-btn active" data-filter="all" id="btnFilterAll">All</button>
+                    <button class="todo-filter-btn" data-filter="pending" id="btnFilterPending">Pending</button>
+                    <button class="todo-filter-btn" data-filter="completed" id="btnFilterCompleted">Done</button>
+                  </div>
+                  <button class="todo-filter-btn" id="clearAllTasksBtn"
+                    style="color:var(--accent-rose); font-weight:600;">Clear Done</button>
+                </div>
+
+                <div class="todo-progress-container">
+                  <div class="todo-progress-label">
+                    <span>Task Completion</span>
+                    <span id="todoProgressVal">0%</span>
+                  </div>
+                  <div class="todo-progress-bar-bg">
+                    <div class="todo-progress-bar-fg" id="todoProgressBar"></div>
+                  </div>
+                </div>
+
+                <div class="todo-input-row">
+                  <input type="text" id="taskInput" class="todo-input" placeholder="Add a new task..."
+                    aria-label="Task text input">
+                  <select id="taskCategory" class="todo-select" aria-label="Task category select">
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="urgent">Urgent</option>
+                  </select>
+                  <button class="todo-add-btn" type="button" id="addTaskBtn">
+                    <i class="fas fa-plus"></i>
+                  </button>
+                </div>
+
+                <div class="todo-search-row" style="margin-bottom:12px;">
+                  <input type="text" id="todoSearchInput" class="todo-input"
+                    style="padding:0.5rem 0.85rem; font-size:0.85rem;" placeholder="Search tasks..."
+                    aria-label="Search task input">
+                </div>
+
+                <ul id="taskList">
+          
+                </ul>
+
+                <div id="todoEmptyState" class="todo-empty-state" style="display:none;">
+                  No tasks found. Add a task to start!
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div style="padding: 6px 0;">
+                <h4 style="font-weight:700; margin-bottom:20px; font-size:1.1rem;">Logic Mechanisms</h4>
+                <ul class="how-it-works-list">
+                  <li>
+                    <div class="step-num">01</div>
+                    <div>
+                      <strong style="color:var(--text-main); font-size:0.9rem;">Event Listeners</strong>
+                      <p style="font-size:0.85rem; color:var(--text-muted); margin-top:2px;">Intercepts inputs, clicks,
+                        and filters dynamically.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="step-num">02</div>
+                    <div>
+                      <strong style="color:var(--text-main); font-size:0.9rem;">DOM Nodes Creation</strong>
+                      <p style="font-size:0.85rem; color:var(--text-muted); margin-top:2px;">Builds checklist
+                        containers, text, and delete elements in-memory.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="step-num">03</div>
+                    <div>
+                      <strong style="color:var(--text-main); font-size:0.9rem;">State Calculation</strong>
+                      <p style="font-size:0.85rem; color:var(--text-muted); margin-top:2px;">Counts pending vs completed
+                        items to render the visual progress.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="step-num">04</div>
+                    <div>
+                      <strong style="color:var(--text-main); font-size:0.9rem;">Persistent Storage</strong>
+                      <p style="font-size:0.85rem; color:var(--text-muted); margin-top:2px;">Stores task structures in
+                        browser local data caches.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-block-footer">
+          <pre><code class="language-javascript">// Dynamic DOM element generator sample
+const li = document.createElement('li');
+li.className = `todo-item \${task.completed ? 'completed' : ''}`;
+li.innerHTML = `
+  &lt;div class="todo-item-left" onclick="toggleTask(\${task.id})"&gt;
+    &lt;div class="todo-checkbox"&gt;&lt;i class="fas fa-check"&gt;&lt;/i&gt;&lt;/div&gt;
+    &lt;span class="todo-text"&gt;\${task.text}&lt;/span&gt;
+  &lt;/div&gt;
+`;</code></pre>
+        </div>
+      </div>
+
+      <!-- Password Generator & Strength Analyzer -->
+      <div class="demo-block reveal">
+        <div class="demo-block-header">
+          <div class="header-icon" style="color:var(--accent-indigo);"><i class="fas fa-shield-halved"></i></div>
+          <h2>Interactive App: Password Generator & Strength Analyzer</h2>
+        </div>
+        <div class="demo-block-body">
+          <p class="demo-block-desc">
+            A utility demonstrating mathematical strength evaluation, random character set mapping, custom filters, and
+            clipboard API integrations. All operations occur on the client-side.
+          </p>
+
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="pwd-wrapper">
+                <div class="pwd-display-container">
+                  <input type="text" id="pwdDisplay" class="pwd-display-input" readonly value=""
+                    aria-label="Generated Password">
+                  <div class="pwd-actions">
+                    <button class="pwd-action-btn" id="regenerateBtn" title="Regenerate Password" type="button">
+                      <i class="fas fa-rotate"></i>
+                    </button>
+                    <button class="pwd-action-btn" id="copyPasswordBtn" title="Copy to Clipboard" type="button">
+                      <i class="fas fa-copy"></i>
+                      <span class="pwd-tooltip" id="pwdTooltip">Copy</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pwd-strength-panel">
+                  <div class="pwd-strength-header">
+                    <span>Password Strength</span>
+                    <span id="strengthText" class="strength-weak">Weak</span>
+                  </div>
+                  <div class="pwd-strength-meter">
+                    <div id="strengthMeterBar" class="pwd-strength-bar strength-weak"></div>
+                  </div>
+                </div>
+
+                <div class="pwd-settings">
+                  <div class="pwd-setting-row">
+                    <div class="pwd-setting-label">
+                      <span>Password Length</span>
+                      <span id="pwdLengthVal" class="pwd-length-badge">12</span>
+                    </div>
+                    <input type="range" id="pwdLengthSlider" min="6" max="32" value="12" class="pwd-slider"
+                      aria-label="Password length slider">
+                  </div>
+
+                  <div class="pwd-checkbox-grid">
+                    <label class="pwd-checkbox-label">
+                      <input type="checkbox" id="chkUppercase" checked>
+                      <span>Uppercase (A-Z)</span>
+                    </label>
+                    <label class="pwd-checkbox-label">
+                      <input type="checkbox" id="chkLowercase" checked>
+                      <span>Lowercase (a-z)</span>
+                    </label>
+                    <label class="pwd-checkbox-label">
+                      <input type="checkbox" id="chkNumbers" checked>
+                      <span>Numbers (0-9)</span>
+                    </label>
+                    <label class="pwd-checkbox-label">
+                      <input type="checkbox" id="chkSymbols">
+                      <span>Symbols (!@#$...)</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div style="padding: 6px 0;">
+                <h4 style="font-weight:700; margin-bottom:20px; font-size:1.1rem;">Logic Mechanisms</h4>
+                <ul class="how-it-works-list">
+                  <li>
+                    <div class="step-num">01</div>
+                    <div>
+                      <strong style="color:var(--text-main); font-size:0.9rem;">Entropy Calculation</strong>
+                      <p style="font-size:0.85rem; color:var(--text-muted); margin-top:2px;">Calculates strength using
+                        character set sizes and password length.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="step-num">02</div>
+                    <div>
+                      <strong style="color:var(--text-main); font-size:0.9rem;">Character Set Mapping</strong>
+                      <p style="font-size:0.85rem; color:var(--text-muted); margin-top:2px;">Builds custom pools based
+                        on checked configurations dynamically.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="step-num">03</div>
+                    <div>
+                      <strong style="color:var(--text-main); font-size:0.9rem;">Cryptographic Randomness</strong>
+                      <p style="font-size:0.85rem; color:var(--text-muted); margin-top:2px;">Uses secure random indexes
+                        to select elements from the generated pool.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="step-num">04</div>
+                    <div>
+                      <strong style="color:var(--text-main); font-size:0.9rem;">Clipboard Integration</strong>
+                      <p style="font-size:0.85rem; color:var(--text-muted); margin-top:2px;">Leverages the web Clipboard
+                        API for native copy notifications.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-block-footer">
+          <p style="font-weight:700; margin-bottom:12px; font-size:0.9rem;">Entropy & Strength Calculation Code Snippet:
+          </p>
+          <pre><code class="language-javascript">// Math.log2() based entropy calculation
+function calculateStrength(password, poolSize) {
+  if (!password) return 0;
+  const entropy = password.length * Math.log2(poolSize);
+  // Returns score: Weak (&lt; 40), Medium (40-60), Strong (60-80), Premium (&gt; 80)
+  return entropy;
+}</code></pre>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer-premium">
+    <div class="container-premium">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="brand-name"><span class="dot"></span> Portfolio</div>
+          <p>A high-end developer portfolio exhibiting modern frontend styling methodologies, interactive DOM widgets,
+            and server integration architectures.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Core Competencies</h5>
+          <a href="html.html">HTML Structuring</a>
+          <a href="css.html">CSS Animations</a>
+          <a href="javascript.html">JS Interactivity</a>
+          <a href="bootstrap.html">Bootstrap Layouts</a>
+        </div>
+        <div class="footer-col">
+          <h5>Integrations</h5>
+          <a href="fullstack.html">Request Lifecycle</a>
+          <a href="fullstack.html">API Mockups</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Sandesh Pandey. All Rights Reserved.</p>
+        <div class="footer-social">
+          <a href="mailto:pandeysandesh235@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          <a href="https://www.facebook.com/share/1Lyw7S82Bd/?mibextid=wwXIfr" target="_blank" rel="noopener"
+            aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/sandesh_pandey_1?igsh=cnRsbXRhZzR5Ym05&utm_source=qr" target="_blank"
+            rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/in/sandesh-pandey-aa4b37301" target="_blank" rel="noopener"
+            aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/sandesh-11-p" target="_blank" rel="noopener" aria-label="GitHub"><i
+              class="fab fa-github"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effect
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 30));
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+
+    // Scroll Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    reveals.forEach(r => observer.observe(r));
+
+    // --- Task Manager Deluxe Operations Logic ---
+    let tasks = [];
+
+    // Load from LocalStorage
+    const savedTasks = localStorage.getItem('sandesh_portfolio_tasks');
+    if (savedTasks) {
+      tasks = JSON.parse(savedTasks);
+    } else {
+      // Default placeholder tasks
+      tasks = [
+        { id: 1, text: "Build premium UI theme styling", category: "work", completed: true },
+        { id: 2, text: "Configure interactive CSS Grid customizers", category: "work", completed: true },
+        { id: 3, text: "Code Task Manager localStorage functions", category: "personal", completed: false },
+        { id: 4, text: "Finalize full stack SVG path request flow", category: "urgent", completed: false }
+      ];
+      localStorage.setItem('sandesh_portfolio_tasks', JSON.stringify(tasks));
+    }
+
+    const taskInput = document.getElementById('taskInput');
+    const taskCategory = document.getElementById('taskCategory');
+    const addTaskBtn = document.getElementById('addTaskBtn');
+    const taskList = document.getElementById('taskList');
+    const todoEmptyState = document.getElementById('todoEmptyState');
+    const todoProgressBar = document.getElementById('todoProgressBar');
+    const todoProgressVal = document.getElementById('todoProgressVal');
+    const todoSearchInput = document.getElementById('todoSearchInput');
+    const todoStatusFilters = document.getElementById('todoStatusFilters').querySelectorAll('button');
+    const clearAllTasksBtn = document.getElementById('clearAllTasksBtn');
+
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    function saveTasksToStorage() {
+      localStorage.setItem('sandesh_portfolio_tasks', JSON.stringify(tasks));
+    }
+
+    function renderTasks() {
+      taskList.innerHTML = '';
+
+      const filtered = tasks.filter(task => {
+        // Status filter match
+        const matchesStatus = (currentFilter === 'all') ||
+          (currentFilter === 'pending' && !task.completed) ||
+          (currentFilter === 'completed' && task.completed);
+
+        // Search filter match
+        const matchesSearch = task.text.toLowerCase().includes(searchQuery.toLowerCase());
+
+        return matchesStatus && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        todoEmptyState.style.display = 'block';
+      } else {
+        todoEmptyState.style.display = 'none';
+        filtered.forEach(task => {
+          const li = document.createElement('li');
+          li.className = `todo-item ${task.completed ? 'completed' : ''}`;
+
+          li.innerHTML = `
+            <div class="todo-item-left" data-id="${task.id}">
+              <div class="todo-checkbox">
+                <i class="fas fa-check"></i>
+              </div>
+              <span class="todo-text">${escapeHtml(task.text)}</span>
+              <span class="todo-cat-badge cat-${task.category}">${task.category}</span>
+            </div>
+            <button class="todo-delete-btn" data-id="${task.id}" aria-label="Delete Task">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          `;
+
+          taskList.appendChild(li);
+        });
+      }
+
+      // Update progress metrics
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = tasks.length;
+      if (total === 0) {
+        todoProgressBar.style.width = '0%';
+        todoProgressVal.textContent = '0%';
+        return;
+      }
+      const completed = tasks.filter(t => t.completed).length;
+      const percentage = Math.round((completed / total) * 100);
+      todoProgressBar.style.width = `${percentage}%`;
+      todoProgressVal.textContent = `${percentage}%`;
+    }
+
+    function addTask() {
+      const text = taskInput.value.trim();
+      if (text === '') return;
+
+      const newTask = {
+        id: Date.now(),
+        text: text,
+        category: taskCategory.value,
+        completed: false
+      };
+
+      tasks.push(newTask);
+      saveTasksToStorage();
+      taskInput.value = '';
+      renderTasks();
+    }
+
+    function toggleTask(id) {
+      tasks = tasks.map(task => {
+        if (task.id === id) {
+          return { ...task, completed: !task.completed };
+        }
+        return task;
+      });
+      saveTasksToStorage();
+      renderTasks();
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(task => task.id !== id);
+      saveTasksToStorage();
+      renderTasks();
+    }
+
+    // Event Handlers
+    addTaskBtn.addEventListener('click', addTask);
+    taskInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') addTask();
+    });
+
+    taskList.addEventListener('click', (e) => {
+      // Toggle Click
+      const leftPart = e.target.closest('.todo-item-left');
+      if (leftPart) {
+        const id = parseInt(leftPart.dataset.id);
+        toggleTask(id);
+        return;
+      }
+
+      // Delete Click
+      const deleteBtn = e.target.closest('.todo-delete-btn');
+      if (deleteBtn) {
+        const id = parseInt(deleteBtn.dataset.id);
+        deleteTask(id);
+      }
+    });
+
+    // Search query listener
+    todoSearchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderTasks();
+    });
+
+    // Filter clicks
+    todoStatusFilters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        todoStatusFilters.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderTasks();
+      });
+    });
+
+    // Clear completed tasks
+    clearAllTasksBtn.addEventListener('click', () => {
+      tasks = tasks.filter(task => !task.completed);
+      saveTasksToStorage();
+      renderTasks();
+    });
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Load initial tasks
+    renderTasks();
+
+
+    // --- Password Generator & Strength Analyzer Logic ---
+    const pwdDisplay = document.getElementById('pwdDisplay');
+    const regenerateBtn = document.getElementById('regenerateBtn');
+    const copyPasswordBtn = document.getElementById('copyPasswordBtn');
+    const pwdTooltip = document.getElementById('pwdTooltip');
+    const strengthText = document.getElementById('strengthText');
+    const strengthMeterBar = document.getElementById('strengthMeterBar');
+    const pwdLengthSlider = document.getElementById('pwdLengthSlider');
+    const pwdLengthVal = document.getElementById('pwdLengthVal');
+    const chkUppercase = document.getElementById('chkUppercase');
+    const chkLowercase = document.getElementById('chkLowercase');
+    const chkNumbers = document.getElementById('chkNumbers');
+    const chkSymbols = document.getElementById('chkSymbols');
+
+    const charsUpper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const charsLower = "abcdefghijklmnopqrstuvwxyz";
+    const charsNumbers = "0123456789";
+    const charsSymbols = "!@#$%^&*()_+~`|}{[]:;?><,./-=";
+
+    function generatePassword() {
+      let characterPool = "";
+      let poolSize = 0;
+
+      if (chkUppercase.checked) { characterPool += charsUpper; poolSize += charsUpper.length; }
+      if (chkLowercase.checked) { characterPool += charsLower; poolSize += charsLower.length; }
+      if (chkNumbers.checked) { characterPool += charsNumbers; poolSize += charsNumbers.length; }
+      if (chkSymbols.checked) { characterPool += charsSymbols; poolSize += charsSymbols.length; }
+
+      const length = parseInt(pwdLengthSlider.value);
+      pwdLengthVal.textContent = length;
+
+      if (characterPool.length === 0) {
+        pwdDisplay.value = "Select options below...";
+        updateStrengthDisplay(0);
+        return;
+      }
+
+      let password = "";
+      const randomValues = new Uint32Array(length);
+      window.crypto.getRandomValues(randomValues);
+
+      for (let i = 0; i < length; i++) {
+        password += characterPool.charAt(randomValues[i] % characterPool.length);
+      }
+
+      pwdDisplay.value = password;
+      calculateStrength(password, poolSize);
+    }
+
+    function calculateStrength(password, poolSize) {
+      if (!password || password.length === 0) {
+        updateStrengthDisplay(0);
+        return;
+      }
+
+      const entropy = password.length * Math.log2(poolSize);
+      updateStrengthDisplay(entropy);
+    }
+
+    function updateStrengthDisplay(entropy) {
+      strengthText.className = "";
+      strengthMeterBar.className = "pwd-strength-bar";
+
+      if (entropy === 0) {
+        strengthText.textContent = "Empty";
+        strengthText.classList.add("strength-empty");
+        strengthMeterBar.style.width = "0%";
+      } else if (entropy < 40) {
+        strengthText.textContent = "Weak";
+        strengthText.classList.add("strength-weak");
+        strengthMeterBar.classList.add("strength-weak");
+        strengthMeterBar.style.width = "25%";
+      } else if (entropy < 60) {
+        strengthText.textContent = "Medium";
+        strengthText.classList.add("strength-medium");
+        strengthMeterBar.classList.add("strength-medium");
+        strengthMeterBar.style.width = "50%";
+      } else if (entropy < 80) {
+        strengthText.textContent = "Strong";
+        strengthText.classList.add("strength-strong");
+        strengthMeterBar.classList.add("strength-strong");
+        strengthMeterBar.style.width = "75%";
+      } else {
+        strengthText.textContent = "Premium";
+        strengthText.classList.add("strength-premium");
+        strengthMeterBar.classList.add("strength-premium");
+        strengthMeterBar.style.width = "100%";
+      }
+    }
+
+    function copyToClipboard() {
+      const password = pwdDisplay.value;
+      if (!password || password === "Select options below...") return;
+
+      navigator.clipboard.writeText(password).then(() => {
+        pwdTooltip.textContent = "Copied!";
+        pwdTooltip.classList.add("show");
+        setTimeout(() => {
+          pwdTooltip.textContent = "Copy";
+          pwdTooltip.classList.remove("show");
+        }, 1500);
+      }).catch(err => {
+        console.error("Failed to copy: ", err);
+      });
+    }
+
+    // Event Listeners
+    regenerateBtn.addEventListener('click', generatePassword);
+    copyPasswordBtn.addEventListener('click', copyToClipboard);
+    pwdLengthSlider.addEventListener('input', generatePassword);
+    chkUppercase.addEventListener('change', generatePassword);
+    chkLowercase.addEventListener('change', generatePassword);
+    chkNumbers.addEventListener('change', generatePassword);
+    chkSymbols.addEventListener('change', generatePassword);
+
+    // Initial generation
+    generatePassword();
+
+  </script>
+</body>
+
+</html>
